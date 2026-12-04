@@ -4,189 +4,352 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PrepFree Kitchen — Menu</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #141210;
-      --surface: #1e1b18;
-      --gold: #d8b25c;
-      --cream: #f7f3ea;
-      --muted: #b2aba0;
-      --border: rgba(216, 178, 92, 0.24);
+      --bg: #fbf5e6;
+      --surface: #fffdf7;
+      --green: #1b4d16;
+      --green-mid: #3c7a2b;
+      --burgundy: #7d1228;
+      --ink: #242019;
+      --muted: #655e52;
+      --border: rgba(27, 77, 22, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at top, #231f1a 0%, var(--bg) 55%);
-      color: var(--cream);
+      background: var(--bg);
+      color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh;
-      padding: 28px 16px 64px;
+      padding: 24px 14px 64px;
     }
-    .menu-wrapper {
-      max-width: 640px;
+    .menu-wrap {
+      max-width: 820px;
       margin: 0 auto;
     }
-    .hero {
+    .brand-header {
       text-align: center;
-      padding: 24px 16px 28px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--border);
     }
-    .eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
+    .brand-logo {
+      width: min(300px, 75%);
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
     }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
-      font-weight: 700;
-      color: var(--cream);
-      line-height: 1.15;
-    }
-    .hero p {
-      margin-top: 10px;
+    .tagline {
+      font-size: 0.9rem;
       color: var(--muted);
-      font-size: 0.92rem;
     }
-    .nav-bar {
+    .category-tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 18px 2px;
+      padding: 16px 2px 10px;
       scrollbar-width: none;
     }
-    .nav-bar::-webkit-scrollbar { display: none; }
-    .pill {
+    .category-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
       background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 9px 16px;
+      color: var(--green);
+      border: 1.5px solid var(--border);
+      padding: 8px 15px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: 0.2s ease;
+      transition: all 0.2s ease;
     }
-    .pill.active, .pill:hover {
-      background: var(--gold);
-      color: #141210;
-      border-color: var(--gold);
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--green);
+      color: #fffdf7;
+      border-color: var(--green);
+    }
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin: 4px 0 14px;
+    }
+    .show-all-btn {
+      background: none;
+      border: none;
+      color: var(--burgundy);
+      font-size: 0.82rem;
       font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
     }
-    .section {
-      display: none;
-      animation: fade 0.25s ease;
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
     }
-    .section.active { display: block; }
-    .section-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.65rem;
-      color: var(--gold);
-      margin: 10px 0 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .card {
+    .cat-card {
       background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-left: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .cat-card.hidden-cat {
+      display: none;
+    }
+    .cat-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.28rem;
+      color: var(--green);
       margin-bottom: 12px;
     }
-    .card-title {
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: var(--cream);
-      margin-bottom: 5px;
+    .item-list {
+      list-style: none;
     }
-    .card-desc {
-      font-size: 0.86rem;
-      line-height: 1.5;
+    .item-list li {
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(27, 77, 22, 0.15);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .item-list li:last-child {
+      border-bottom: none;
+    }
+    .item-note {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
       color: var(--muted);
+      margin-top: 2px;
     }
-    footer {
-      margin-top: 36px;
+    .qr-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
       text-align: center;
-      font-size: 0.8rem;
+    }
+    .qr-section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+    .qr-box {
+      display: inline-block;
+      background: #fffdf7;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+    }
+    .qr-box img {
+      width: 220px;
+      height: 220px;
+      display: block;
+    }
+    .qr-hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
       color: var(--muted);
     }
-    @keyframes fade {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    .order-banner {
+      margin-top: 20px;
+      background: var(--burgundy);
+      color: #fffdf7;
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .order-banner strong {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      margin-bottom: 4px;
+    }
+    .phones {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .phones a {
+      color: #fffdf7;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <div class="menu-wrapper">
-    <header class="hero">
-      <div class="eyebrow">Digital Menu</div>
-      <h1>PrepFree Kitchen</h1>
-      <p>Thoughtful Categories • Freshly Prepared • No Price List</p>
+  <div class="menu-wrap">
+    <header class="brand-header">
+      <img
+        src="logo.png"
+        alt="PrepFree Kitchen Logo"
+        class="brand-logo"
+        onerror="this.style.display='none'"
+      />
+      <p class="tagline">Freshly Prepared • Homemade Specialties • Digital Menu</p>
     </header>
 
-    <div class="nav-bar" id="nav-bar"></div>
-    <main id="menu-content"></main>
+    <nav class="category-tabs" id="category-tabs" aria-label="Menu Categories"></nav>
 
-    <footer>
-      Scan anytime to view our latest categories &amp; offerings.
-    </footer>
+    <div class="toolbar">
+      <button type="button" class="show-all-btn" id="show-all-btn">Show All Categories</button>
+    </div>
+
+    <main class="menu-grid" id="menu-grid"></main>
+
+    <section class="qr-section" aria-label="Menu QR Code">
+      <h2>Scan for Digital Menu</h2>
+      <div class="qr-box">
+        <img
+          src="qr-scanner.png"
+          alt="PrepFree Kitchen Digital Menu QR Code"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <p class="qr-hint">Point your phone camera at the QR code to open the menu anytime.</p>
+    </section>
+
+    <section class="order-banner">
+      <strong>Order Now</strong>
+      <div class="phones">
+        <a href="tel:9014554092">9014554092</a> | <a href="tel:8639696719">8639696719</a>
+      </div>
+    </section>
   </div>
 
   <script>
-    // Update categories and items below (prices intentionally omitted)
-    const menuSections = [
+    const categories = [
       {
-        title: "Daily Prep & Cuts",
+        name: "Milk Powders",
         items: [
-          { name: "Signature Curry Cut Mix", desc: "Cleaned, sorted, and prepped for quick everyday cooking." },
-          { name: "Fresh Salad & Bowl Box", desc: "Crisp, ready-to-toss ingredients with clean textures." }
+          { title: "Homemade Bournvita" },
+          { title: "Sprouted Ragi Milk Mix Powder" },
+          { title: "Magnesium Powder" },
+          { title: "Vitamin Powder" }
         ]
       },
       {
-        title: "House Specials",
+        name: "Premix",
         items: [
-          { name: "Traditional Pachadi Selection", desc: "Small-batch savory accompaniments crafted for everyday meals." },
-          { name: "Artisanal Crunch Box", desc: "Crisp savory bites prepared in small batches for tea time." }
+          { title: "Jowar Kichidi" },
+          { title: "Bombay Rava Mix" },
+          { title: "Wheat Rava Mix" },
+          { title: "Wheat Rava Kichidi" },
+          { title: "Sunnundalu Mix with Jaggery" },
+          { title: "Sunnundalu Mix with Sugar" },
+          { title: "Minapa Attu Mix" },
+          { title: "Wheat Attu Mix" },
+          { title: "Pesara Attu Mix" }
         ]
       },
       {
-        title: "Seasonal & Custom",
+        name: "Roti Pachalu",
         items: [
-          { name: "Festive & Family Pack", desc: "Assorted categories curated for gatherings and weekends." },
-          { name: "Chef's Rotating Special", desc: "Limited seasonal batch introduced throughout the year." }
+          { title: "Gongura Red Chilli" },
+          { title: "Gongura Green Chilli" },
+          { title: "Tomato Green Chilli" },
+          { title: "Beerakaya Roti Pachadi" },
+          { title: "Dosakaya Roti Pachadi" },
+          { title: "Usirikaya Roti Pachadi" },
+          { title: "Kanda Roti Pachadi" },
+          { title: "Thotakura Roti Pachadi" },
+          { title: "Chukkakura Roti Pachadi" },
+          { title: "Chinthakaya Pandu Mirchi Pachadi (చింతకాయ పండు మిర్చి పచ్చడి)", note: "Fresh homemade pachadi • Preorder & relax" }
+        ]
+      },
+      {
+        name: "Kids Snacks",
+        items: [
+          { title: "Poha Chudava" },
+          { title: "Murmura Chudava" },
+          { title: "Mint Murmura" },
+          { title: "Mint Makhana" },
+          { title: "Peri Peri Makhana" }
+        ]
+      },
+      {
+        name: "Podi and Powders",
+        items: [
+          { title: "Karivepaku Podi" },
+          { title: "Munagaku Podi" },
+          { title: "Dhaniya Karampodi" },
+          { title: "Pesara Podi" },
+          { title: "Flax Seeds Podi" },
+          { title: "Telagapindi", note: "Traditional sesame podi • 100% homemade" }
+        ]
+      },
+      {
+        name: "Cut and Chop Vegetables",
+        items: [
+          { title: "Fresh Cut and Chop Vegetables" }
+        ]
+      },
+      {
+        name: "Fruit Bowls",
+        items: [
+          { title: "Fresh Fruit Bowls", note: "Includes fasting & seasonal fruit bowl specials" }
+        ]
+      },
+      {
+        name: "Homemade Batters",
+        items: [
+          { title: "Dosa Batter", note: "Urad, Rice • On preorders only" },
+          { title: "Idli Batter", note: "Urad, Idli Rava • On preorders only" },
+          { title: "Jonna Idli Batter", note: "No Idli Rava • On preorders only" },
+          { title: "Pesara Idli Batter", note: "Pesara Papu, Urad • On preorders only" },
+          { title: "Ragi Idli Batter", note: "Ragi, Urad • On preorders only" },
+          { title: "Korra Dosa Batter", note: "No Rice • On preorders only" },
+          { title: "Sajja Dosa Batter", note: "No Rice • On preorders only" },
+          { title: "Jonna Dosa Batter", note: "No Rice • On preorders only" }
         ]
       }
     ];
 
-    const navBar = document.getElementById("nav-bar");
-    const menuContent = document.getElementById("menu-content");
+    const tabsEl = document.getElementById("category-tabs");
+    const gridEl = document.getElementById("menu-grid");
+    const showAllBtn = document.getElementById("show-all-btn");
 
-    menuSections.forEach((sec, idx) => {
+    categories.forEach((cat, idx) => {
       const btn = document.createElement("button");
-      btn.className = `pill ${idx === 0 ? "active" : ""}`;
-      btn.textContent = sec.title;
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`sec-${idx}`).classList.add("active");
-      });
-      navBar.appendChild(btn);
+      btn.type = "button";
+      btn.className = "tab-btn";
+      btn.textContent = cat.name;
+      btn.dataset.index = idx;
 
-      const box = document.createElement("section");
-      box.className = `section ${idx === 0 ? "active" : ""}`;
-      box.id = `sec-${idx}`;
-      box.innerHTML = `<h2 class="section-heading">${sec.title}</h2>` +
-        sec.items.map(item => `
-          <div class="card">
-            <div class="card-title">${item.name}</div>
-            <div class="card-desc">${item.desc}</div>
-          </div>
-        `).join("");
-      menuContent.appendChild(box);
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".cat-card").forEach((card, cIdx) => {
+          card.classList.toggle("hidden-cat", cIdx !== idx);
+        });
+      });
+      tabsEl.appendChild(btn);
+
+      const card = document.createElement("article");
+      card.className = "cat-card";
+      card.id = `cat-card-${idx}`;
+
+      const itemsHtml = cat.items.map(item => `
+        <li>
+          ${item.title}
+          ${item.note ? `<span class="item-note">${item.note}</span>` : ""}
+        </li>
+      `).join("");
+
+      card.innerHTML = `
+        <h2 class="cat-title">${cat.name}</h2>
+        <ul class="item-list">${itemsHtml}</ul>
+      `;
+      gridEl.appendChild(card);
+    });
+
+    showAllBtn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".cat-card").forEach(card => card.classList.remove("hidden-cat"));
     });
   </script>
 </body>
